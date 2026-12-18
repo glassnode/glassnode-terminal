@@ -38,7 +38,8 @@ function cycleNext<T>(arr: readonly T[], current: T): T {
 }
 
 export function App(): React.ReactElement {
-  const { stdout } = useStdout();
+  // Ink 8 types stdout as a generic stream; rows/columns exist only when it is a TTY.
+  const stdout = useStdout().stdout as NodeJS.WritableStream & Partial<Pick<NodeJS.WriteStream, 'rows' | 'columns'>>;
   const [termHeight, setTermHeight] = useState(stdout?.rows ?? 24);
   // Not read directly: updating it re-renders on width-only resizes so DataView re-measures the chart.
   const [, setTermWidth] = useState(stdout?.columns ?? 80);
@@ -46,8 +47,8 @@ export function App(): React.ReactElement {
   useEffect(() => {
     if (!stdout) return;
     const onResize = () => {
-      setTermHeight(stdout.rows);
-      setTermWidth(stdout.columns);
+      setTermHeight(stdout.rows ?? 24);
+      setTermWidth(stdout.columns ?? 80);
     };
     stdout.on('resize', onResize);
     return () => { stdout.off('resize', onResize); };
