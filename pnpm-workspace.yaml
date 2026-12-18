@@ -19,7 +19,11 @@ minimumReleaseAgeExclude:
   # glassnode-api's x402 needs ^2.18.0 to complete x402Version-2 payments.
   - '@x402/*'
 
-# Security floors for transitive dev deps (vitest > vite > postcss > nanoid).
+# Security floors for transitive deps: dev (vitest > vite > postcss > nanoid, source-map-js)
+# and runtime (glassnode-api / @x402 > zod).
 overrides:
   postcss: ^8.5.23
   nanoid@3: ^3.3.18
+  source-map-js: ^1.2.2
+  vite: ^8.1.7
+  zod: ^4.6.6

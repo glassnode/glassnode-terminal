@@ -4,6 +4,18 @@ All notable changes to `glassnode-terminal` are documented here. The project fol
 [semver](https://semver.org/); see [CONTRIBUTING.md](./CONTRIBUTING.md) for how versions and this
 file are updated.
 
+## 0.2.5
+
+- Update Ink to 8.0.0 (React 19.3+, already required). The terminal size is now read defensively
+  because Ink 8 types `stdout` as a generic stream; behaviour is unchanged.
+- Security: require `ws` 8.23.0 or later (high-severity advisory in earlier 8.x releases) and
+  raise the bundled `zod` to 4.6.6+ (out-of-memory denial of service, GHSA-mrhx-c7xc-m3w5).
+- Update `@x402/evm` and `@x402/fetch` to 2.33.0 and `viem` to 2.58.10, plus minor and patch
+  updates of development dependencies.
+- Development dependencies only (not installed with the package): raise `vite` (8.1.7+) and
+  `source-map-js` (1.2.2+) for their security advisories, and bump the pinned GitHub Actions
+  (`actions/setup-node` 7.1.0, `pnpm/action-setup` 6.1.1).
+
 ## 0.2.4
 
 - Add repository owners in `CODEOWNERS` so GitHub can request ownership reviews automatically.
